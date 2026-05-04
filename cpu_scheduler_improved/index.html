@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CPU Scheduling Simulator | EC 6110</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <div class="header-logo">
+        <div class="logo-icon">⚙️</div>
+        <div>
+          <h1>CPU <span>Scheduling</span> Simulator</h1>
+          <p class="subtitle">University of Jaffna · EC 6110 · Task 01</p>
+        </div>
+      </div>
+      <nav class="nav">
+        <a href="index.html" class="nav-link active">Simulator</a>
+        <a href="pages/about.html" class="nav-link">About</a>
+        <a href="pages/algorithms.html" class="nav-link">Algorithms</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="main">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+      <section class="sidebar-section">
+        <div class="section-label">Processes</div>
+        <div class="col-headers">
+          <span>PID</span><span>Arrival</span><span>Burst</span><span></span>
+        </div>
+        <div id="processRows"></div>
+        <button class="btn btn-add" onclick="addProcess()">+ Add Process</button>
+      </section>
+
+      <section class="sidebar-section" id="rrGroup" style="display:none;">
+        <div class="section-label">Round Robin</div>
+        <div class="input-group">
+          <label>Time Quantum</label>
+          <input type="number" id="quantum" value="2" min="1">
+        </div>
+      </section>
+
+      <section class="sidebar-section">
+        <div class="section-label">Algorithm</div>
+        <div class="algo-pills">
+          <button class="algo-pill active" onclick="selectAlgo('FCFS',this)">FCFS</button>
+          <button class="algo-pill" onclick="selectAlgo('RR',this)">Round Robin</button>
+          <button class="algo-pill" onclick="selectAlgo('SPN',this)">Shortest Process Next</button>
+          <button class="algo-pill" onclick="selectAlgo('SRTN',this)">Shortest Remaining</button>
+          <button class="algo-pill" onclick="selectAlgo('ALL',this)">⚡ Compare All</button>
+        </div>
+      </section>
+
+      <button class="run-btn" onclick="runSimulation()">▶ Run Simulation</button>
+
+      <div class="sidebar-actions">
+        <button class="btn btn-ghost" onclick="loadExample()">Load Example</button>
+        <button class="btn btn-ghost" onclick="clearAll()">Clear All</button>
+      </div>
+
+    </aside>
+
+    <!-- OUTPUT -->
+    <main class="content" id="content">
+      <div class="placeholder">
+        <div class="placeholder-icon">📊</div>
+        <h3>No simulation running</h3>
+        <p>Add processes on the left and click <strong>Run Simulation</strong></p>
+        <button class="btn btn-ghost" onclick="loadExample()" style="margin-top:12px;">Load Example Data</button>
+      </div>
+    </main>
+
+  </div>
+
+  <script src="js/algorithms.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

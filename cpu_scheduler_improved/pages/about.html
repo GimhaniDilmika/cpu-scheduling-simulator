@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About | CPU Scheduling Simulator</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="header-logo">
+        <div class="logo-icon">⚙️</div>
+        <div>
+          <h1>CPU <span>Scheduling</span> Simulator</h1>
+          <p class="subtitle">University of Jaffna · EC 6110 · Task 01</p>
+        </div>
+      </div>
+      <nav class="nav">
+        <a href="../index.html" class="nav-link">Simulator</a>
+        <a href="about.html"   class="nav-link active">About</a>
+        <a href="algorithms.html" class="nav-link">Algorithms</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="page-content">
+    <h2>About This Project</h2>
+    <p>This simulator was built for the <strong>EC 6110: Operating Systems</strong> Group Assignment (2026) at the Faculty of Engineering, University of Jaffna.</p>
+
+    <h3>Task 01 — CPU Scheduling</h3>
+    <p>Given a set of processes (each with arrival time, burst time, and priority), the simulator runs all five major CPU scheduling algorithms and identifies which performs best for the given workload based on average waiting time.</p>
+
+    <h3>Implemented Algorithms</h3>
+    <ul>
+      <li><strong>FCFS</strong> — First Come First Served (non-preemptive)</li>
+      <li><strong>Round Robin</strong> — Time-shared with configurable quantum (preemptive)</li>
+      <li><strong>SPN</strong> — Shortest Process Next / SJF (non-preemptive)</li>
+      <li><strong>SRTN</strong> — Shortest Remaining Time Next (preemptive)</li>
+      <li><strong>Priority Scheduling</strong> — Lower number = higher priority (non-preemptive)</li>
+    </ul>
+
+    <h3>Metrics Computed</h3>
+    <ul>
+      <li><strong>Waiting Time</strong> — Time spent in ready queue</li>
+      <li><strong>Turnaround Time</strong> — Total time from arrival to completion</li>
+      <li><strong>Response Time</strong> — Time from arrival to first CPU execution</li>
+      <li><strong>CPU Utilization</strong> — Estimated percentage of busy CPU time</li>
+    </ul>
+
+    <h3>How to Use</h3>
+    <ul>
+      <li>Add processes with their PID, arrival time, burst time, and priority.</li>
+      <li>Select an algorithm or choose <em>Compare All</em> to run all five.</li>
+      <li>Click <strong>Run Simulation</strong> to view Gantt charts and metrics.</li>
+      <li>The best algorithm for your workload is highlighted with a 🏆.</li>
+    </ul>
+
+    <h3>Tech Stack</h3>
+    <p>Plain HTML · CSS · Vanilla JavaScript — no frameworks, no build tools. Open <code>index.html</code> in any browser.</p>
+
+    <h3>Project Structure</h3>
+    <div class="info-card" style="font-family:'Space Mono',monospace;font-size:0.8rem;color:var(--muted);line-height:2;">
+      cpu_scheduler/<br>
+      ├── index.html<br>
+      ├── css/<br>
+      │&nbsp;&nbsp;&nbsp;└── style.css<br>
+      ├── js/<br>
+      │&nbsp;&nbsp;&nbsp;├── algorithms.js<br>
+      │&nbsp;&nbsp;&nbsp;├── ui.js<br>
+      │&nbsp;&nbsp;&nbsp;└── app.js<br>
+      └── pages/<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;├── about.html<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;└── algorithms.html
+    </div>
+  </div>
+</body>
+</html>
